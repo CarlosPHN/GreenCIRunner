@@ -1,0 +1,26 @@
+name: Test measurement script
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-measurement:
+    runs-on: self-hosted
+
+    steps:
+      - name: Start measurement
+        id: start
+        env:
+          LABEL: test-${{ github.run_id }}
+        run: |
+          ~/runner-config/scripts/setup.sh start_measurement false "$LABEL" software perf
+
+      - name: Sleep 10 seconds
+        run: sleep 10
+
+      - name: End measurement
+        if: ${{ success() && steps.start.conclusion == 'success' }}
+        env:
+          LABEL: test-${{ github.run_id }}
+        run: |
+          ~/runner-config/scripts/setup.sh end_measurement "$LABEL"
