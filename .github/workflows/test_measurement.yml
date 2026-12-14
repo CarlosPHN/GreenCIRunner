@@ -13,7 +13,7 @@ jobs:
         env:
           LABEL: test-${{ github.run_id }}
         run: |
-          ~/runner-config/scripts/setup.sh start_measurement false "$LABEL" software perf
+          ~/runner-config/scripts/setup.sh start_measurement baseline=false "$LABEL" software perf
 
       - name: Sleep 10 seconds
         run: sleep 10
