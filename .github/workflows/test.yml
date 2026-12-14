@@ -1,0 +1,21 @@
+name: Test Alarcos Runner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-runner:
+    runs-on: self-hosted
+
+    steps:
+      - name: Show message
+        run: echo "Hello from Alarcos runner!"
+
+      - name: Wait 30 seconds
+        run: sleep 30
+
+      - name: Show runner information
+        run: |
+          echo "Runner: $(hostname)"
+          echo "OS: $(uname -s)"
+          echo "Architecture: $(uname -m)"
